@@ -112,7 +112,7 @@ Voici le robot en action dans l'environnement Gazebo. On peut observer le compor
 ![Navigation SNN dans Gazebo](gazebo_snn_navigation.png)
 *Figure 3 : Le robot TurtleBot3 naviguant dans l'environnement simulé.*
 
-![Démonstration Navigation SNN](demo_navigation_snn.mp4)
+![Démonstration Navigation SNN](Enregistrement_2026_08_28_183855_V1.gif)
 *Vidéo 1 : Démonstration du réflexe d'évitement bio-inspiré en temps réel.*
 
 ✅ **Validation de la Phase 3 :** Le système nerveux artificiel contrôle avec succès la locomotion du robot de manière autonome et réactive.
