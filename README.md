@@ -62,12 +62,31 @@ Nous avons créé un script `test_lif_neuron.py` qui initialise un seul neurone 
 
 ---
 
-### Phase 2 : Le Système Nerveux (En cours 🚧)
-*   **Objectif** : Interconnecter 15 neurones pour former le système nerveux complet.
-*   **Architecture** : 5 Neurones Sensoriels (Encodage LiDAR) ➡️ 8 Interneurones (Traitement) ➡️ 2 Motoneurones (Commande des roues).
-*   **Mécanisme** : Encodage par fréquence (plus l'obstacle est proche, plus le neurone sensoriel envoie de spikes).
-*(Cette section sera détaillée avec les commandes d'installation et les graphiques une fois la phase terminée...)*
+### Phase 2 : Le Système Nerveux (Modèle Central Complex) ✅
 
+Maintenant que le neurone unitaire est validé, nous devons interconnecter 15 neurones pour former un système nerveux capable de prendre une décision. Nous avons implémenté un modèle simplifié du **Complexe Central (Central Complex)**, le circuit de navigation utilisé par les insectes.
+
+#### 1. Le Concept : Le Circuit "Push-Pull"
+Pour éviter un obstacle, le cerveau de l'insecte utilise un réflexe d'inhibition/excitation croisée (décrit dans la littérature scientifique, ex: *Webb, 2004*) :
+*   Si un obstacle est détecté à **gauche**, le circuit **inhibe** (freine) le moteur gauche et **excite** (accélère) le moteur droit.
+*   Résultat : Le robot tourne à droite pour éviter le mur, sans avoir besoin de calculer une carte complexe.
+
+#### 2. Le Script de Validation
+Nous avons créé `central_complex_model.py`. Ce script ne se contente pas de connecter des neurones au hasard. Il injecte une matrice de poids synaptiques (`W_sensory_to_hidden` et `W_hidden_to_motor`) spécifiquement calibrée pour reproduire ce réflexe biologique.
+*   **Entrée** : 5 neurones sensoriels (simulant un LiDAR à 5 zones).
+*   **Traitement** : 8 interneurones (le cerveau qui traite l'information).
+*   **Sortie** : 2 motoneurones (contrôle des roues gauche et droite).
+
+#### 3. Résultat et Analyse (Le Raster Plot)
+![Raster Plot Central Complex](raster_plot_central_complex.png)
+*Figure 2 : Raster Plot montrant la propagation de l'information. À t=0.4s (ligne rouge), un obstacle apparaît à gauche.*
+
+**Explication du graphique :**
+*   **Sensoriels (Haut)** : Le neurone N0 (Extrême Gauche) se met à spiker frénétiquement dès l'apparition de l'obstacle.
+*   **Interneurones (Milieu)** : L'information traverse le réseau. Les neurones d'inhibition (N0) et d'excitation (N4) s'activent en cascade.
+*   **Motoneurones (Bas)** : C'est la décision finale. Le moteur gauche (N13) est inhibé (presque aucun spike = freinage), tandis que le moteur droit (N14) est fortement excité (beaucoup de spikes = accélération). 
+
+✅ **Validation de la Phase 2 :** Le cerveau bio-inspiré prend la bonne décision motrice face à un stimulus sensoriel. Nous pouvons maintenant passer à l'étape suivante : connecter ce cerveau au robot réel via ROS 2.
 ### Phase 3 : La Greffe sur ROS 2 (À venir 🔜)
 *   Création du nœud `bio_brain_controller.py`.
 *   Traduction des topics ROS (`/scan`) en courants électriques pour le SNN.
