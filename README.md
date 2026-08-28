@@ -91,11 +91,34 @@ Nous avons créé `central_complex_model.py`. Ce script ne se contente pas de co
 *   Création du nœud `bio_brain_controller.py`.
 *   Traduction des topics ROS (`/scan`) en courants électriques pour le SNN.
 *(Détails à suivre...)*
+### Phase 3 : La Greffe sur ROS 2 et Navigation en Temps Réel ✅
 
-### Phase 4 : Éveil dans Gazebo et Mission SAR (À venir 🔜)
-*   Observation du comportement émergent (exploration, suivi de mur).
-*   Connexion avec le module de vision (OpenCV) pour déclencher un "réflexe de prédation" lors de la détection d'une victime.
-*(Détails à suivre...)*
+Le cerveau SNN a été intégré avec succès au middleware robotique ROS 2, permettant une boucle de perception-décision-action en temps réel.
+
+#### 1. Architecture du Pont Neuronal (Neural Bridge)
+Le nœud ROS 2 `bio_brain_controller.py` assure la traduction bidirectionnelle entre le monde physique et le cerveau numérique :
+*   **Encodage Sensoriel** : Les données brutes du LiDAR (`/scan`) sont divisées en 5 zones. La distance la plus proche dans chaque zone est convertie en un courant d'entrée (0.0 à 3.0) injecté dans les neurones sensoriels.
+*   **Traitement Central** : Le réseau "Central Complex" (15 neurones) traite ces signaux via des connexions excitatrices et inhibitrices (circuit Push-Pull).
+*   **Décodage Moteur** : L'activité de population des neurones moteurs est décodée en une valeur continue (lissée) et mappée vers les commandes de vitesse linéaire et angulaire (`/cmd_vel`).
+
+#### 2. Défis Techniques Surmontés
+*   **Latence et Temps Réel** : Le simulateur Nengo exécute 50 pas de temps (50ms) à chaque boucle de contrôle ROS (100ms) pour garantir que les neurones LIF aient le temps de charger leur potentiel et de générer des spikes réalistes.
+*   **Stabilité du Signal** : L'utilisation d'un décodage de population sur un ensemble de neurones moteurs (plutôt que le comptage brut de spikes) élimine les tremblements et assure des mouvements fluides.
+*   **Sécurité Hardware** : Implémentation de zones mortes (dead zones) et de limites de vitesse (clamping) pour respecter les contraintes physiques du TurtleBot3 (max 0.22 m/s).
+
+#### 3. Démonstration en Simulation
+Voici le robot en action dans l'environnement Gazebo. On peut observer le comportement d'exploration et le réflexe d'évitement d'obstacles déclenché par le SNN.
+
+![Navigation SNN dans Gazebo](gazebo_snn_navigation.png)
+*Figure 3 : Le robot TurtleBot3 naviguant dans l'environnement simulé.*
+
+<video width="100%" controls>
+  <source src="demo_navigation_snn.mp4" type="video/mp4">
+  Votre navigateur ne supporte pas la balise vidéo.
+</video>
+*Vidéo 1 : Démonstration du réflexe d'évitement bio-inspiré en temps réel.*
+
+✅ **Validation de la Phase 3 :** Le système nerveux artificiel contrôle avec succès la locomotion du robot de manière autonome et réactive.
 ```
 
 ---
