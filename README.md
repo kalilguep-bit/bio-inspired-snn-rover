@@ -24,70 +24,59 @@ Au cœur de ce projet se trouve le modèle de neurone **LIF**. Pour vulgariser s
 4. **Refractory (Réfraction)** : Une brève période de repos où le neurone est insensible aux nouvelles stimulations.
 
 ## 🚀 État d'Avancement (Devlog)
+```markdown
+## 🚀 Journal de Bord Technique (Devlog)
 
-Ce projet est documenté sous forme de journal de bord technique pour permettre la reproductibilité.
+Ce projet est documenté sous forme de tutoriel technique pour permettre à quiconque de reproduire les étapes.
 
 ### Phase 1 : L'Électrocardiogramme (ECG) du Neurone ✅
-Avant de connecter le cerveau au robot, nous avons validé le modèle biologique en simulation pure avec le framework **Nengo**. Nous avons stimulé un neurone LIF avec un courant constant et enregistré son activité.
 
+Avant de connecter un cerveau complet au robot, nous devons valider que notre modèle de neurone biologique fonctionne correctement en simulation pure.
+
+#### 1. Installation de l'environnement
+Pour simuler des réseaux de neurones à impulsions (SNN), nous utilisons **Nengo**, le framework de référence en neurosciences computationnelles. Pour visualiser l'activité électrique, nous utilisons **Matplotlib**.
+
+```bash
+# Création d'un environnement virtuel isolé (bonne pratique)
+python -m venv venv
+.\venv\Scripts\activate
+
+# Installation des librairies
+pip install nengo matplotlib
+```
+*Pourquoi ? Nengo gère les mathématiques complexes des neurones LIF (Leaky Integrate-and-Fire) en arrière-plan, tandis que Matplotlib nous permet de "voir" l'activité du cerveau sous forme de graphique.*
+
+#### 2. Le Script de Validation
+Nous avons créé un script `test_lif_neuron.py` qui initialise un seul neurone LIF et lui envoie un courant électrique constant (1.5) pendant 1 seconde. Le script enregistre le voltage interne du neurone et les moments précis où il émet des impulsions (spikes).
+
+#### 3. Résultat et Analyse (L'ECG)
 ![ECG Neurone LIF](ecg_neurone_lif.png)
-*Figure 1 : Électrocardiogramme (ECG) du neurone artificiel. La ligne bleue montre le potentiel de membrane qui monte jusqu'au seuil (ligne rouge pointillée). À chaque seuil atteint, le neurone émet un Spike (traits noirs en bas) et se réinitialise.*
+
+**Explication du graphique :**
+*   **Ligne bleue (Potentiel de membrane)** : Le "seau" du neurone se remplit d'électricité.
+*   **Ligne rouge pointillée (Seuil)** : Le bord du seau (valeur 1.0).
+*   **Traits noirs en bas (Spikes)** : À chaque fois que la ligne bleue touche la ligne rouge, le neurone "décharge" (Fire) une impulsion électrique, et le voltage retombe instantanément à 0.
+*   **Le petit temps plat en bas** : La période réfractaire. Le neurone est "fatigué" et ne peut pas recevoir de nouveau courant pendant quelques millisecondes.
+
+✅ **Validation de la Phase 1 :** Le modèle biologique réagit exactement comme un vrai neurone. Nous pouvons maintenant passer à l'étape suivante.
+
+---
 
 ### Phase 2 : Le Système Nerveux (En cours 🚧)
 *   **Objectif** : Interconnecter 15 neurones pour former le système nerveux complet.
 *   **Architecture** : 5 Neurones Sensoriels (Encodage LiDAR) ➡️ 8 Interneurones (Traitement) ➡️ 2 Motoneurones (Commande des roues).
-*   **Mécanisme** : Encodage par fréquence (plus l'obstacle est proche, plus le neurone sensoriel "crie" vite).
+*   **Mécanisme** : Encodage par fréquence (plus l'obstacle est proche, plus le neurone sensoriel envoie de spikes).
+*(Cette section sera détaillée avec les commandes d'installation et les graphiques une fois la phase terminée...)*
 
 ### Phase 3 : La Greffe sur ROS 2 (À venir 🔜)
 *   Création du nœud `bio_brain_controller.py`.
 *   Traduction des topics ROS (`/scan`) en courants électriques pour le SNN.
-*   Traduction des spikes de sortie en commandes de vitesse (`/cmd_vel`).
+*(Détails à suivre...)*
 
 ### Phase 4 : Éveil dans Gazebo et Mission SAR (À venir 🔜)
 *   Observation du comportement émergent (exploration, suivi de mur).
 *   Connexion avec le module de vision (OpenCV) pour déclencher un "réflexe de prédation" lors de la détection d'une victime.
-
-## ️ Stack Technique
-
-- **Langage** : Python 3
-- **Simulation SNN** : Nengo (Framework de neurosciences computationnelles)
-- **Visualisation** : Matplotlib
-- **Middleware Robotique** : ROS 2 (Humble)
-- **Simulation 3D** : Gazebo
-- **Hardware cible** : TurtleBot3 Waffle Pi
-
-## 📂 Structure du Projet
-
-```text
-bio-inspired-snn-rover/
-├── brain/
-│   ├── lif_neuron.py          # Modèle du neurone unitaire
-│   ├── snn_network.py         # Architecture du réseau complet (15 neurones)
-│   └── encoders_decoders.py   # Traduction Capteurs <-> Spikes
-├── ros2_integration/
-│   └── bio_brain_controller.py # Nœud ROS 2 (À venir)
-├── tests/
-│   ── test_lif_neuron.py     # Script de validation de la Phase 1
-└── README.md
-```
-
-## 📄 Licence
-
-Distribué sous licence MIT. Voir `LICENSE` pour plus d'informations.
-
-## 👨‍💻 Auteur
-
-**Kalil** - *Projet de recherche en neuro-robotique réalisé en 2026.*
+*(Détails à suivre...)*
 ```
 
 ---
-
-### ✅ ÉTAPE 4 : Sauvegarder
-Descends tout en bas et clique sur le bouton vert **"Commit changes"**.
-
-### Pourquoi ce README est parfait pour ce nouveau projet ?
-1. **Il est autonome** : Il ne fait pas référence à l'ancien projet, il se suffit à lui-même.
-2. **Il est orienté "Recherche"** : Le ton est plus scientifique, parfait pour attirer l'attention sur l'aspect innovant (SNN).
-3. **Il montre la progression** : La section "Devlog" avec les émojis (✅, 🚧, 🔜) montre que le projet est vivant et que tu as une vision à long terme.
-
-Dis-moi quand c'est en ligne ! Une fois ce nouveau dépôt bien installé, on pourra retourner dans notre terminal pour attaquer la **Phase 2 : Le Réseau de 15 Neurones** ! 🧠⚡
