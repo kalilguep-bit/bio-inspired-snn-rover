@@ -116,6 +116,5 @@ Voici le robot en action dans l'environnement Gazebo. On peut observer le compor
 *Vidéo 1 : Démonstration du réflexe d'évitement bio-inspiré en temps réel.*
 
 ✅ **Validation de la Phase 3 :** Le système nerveux artificiel contrôle avec succès la locomotion du robot de manière autonome et réactive.
-```
 
 ---
